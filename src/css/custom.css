@@ -196,6 +196,183 @@ hr {
   text-decoration-color: currentColor;
 }
 
+/* ─── Sketch: yellow highlighter under page titles ───────── */
+/* Two marker passes, as in the main site's Highlight. Static by default; drawn once
+   on load when the head script has set data-sketch-js and motion is welcome. */
+.sketch-highlight {
+  background-image:
+    linear-gradient(var(--mc-highlighter), var(--mc-highlighter)),
+    linear-gradient(
+      color-mix(in oklab, var(--mc-highlighter) 55%, transparent),
+      color-mix(in oklab, var(--mc-highlighter) 55%, transparent)
+    );
+  background-repeat: no-repeat;
+  background-position:
+    0 92%,
+    0 82%;
+  background-size:
+    100% 0.34em,
+    100% 0.48em;
+  padding-inline: 0.08em;
+  margin-inline: -0.08em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-sketch-js] .sketch-highlight {
+    animation: sketch-marker 900ms linear 250ms both;
+  }
+}
+
+/* Fast first pass with a small overshoot, then the slower second pass. */
+@keyframes sketch-marker {
+  0% {
+    background-size:
+      0% 0.34em,
+      0% 0.48em;
+    animation-timing-function: cubic-bezier(0.3, 0.6, 0.4, 1);
+  }
+  34% {
+    background-size:
+      103% 0.34em,
+      0% 0.48em;
+    animation-timing-function: ease-in-out;
+  }
+  42% {
+    background-size:
+      100% 0.34em,
+      0% 0.48em;
+    animation-timing-function: cubic-bezier(0.2, 0.5, 0.3, 1);
+  }
+  100% {
+    background-size:
+      100% 0.34em,
+      100% 0.48em;
+  }
+}
+
+/* ─── Sketch: pencil frames ──────────────────────────────── */
+/* A hand-drawn rectangle (static/img/sketch, same wobble as the main site's
+   PencilFrame) used as a mask over a pseudo element, so it takes the theme colour. */
+.card,
+.button {
+  position: relative;
+}
+
+.card::before,
+.button::before {
+  content: '';
+  position: absolute;
+  inset: -5px;
+  pointer-events: none;
+  background-color: var(--mc-pencil);
+  -webkit-mask: url('/img/sketch/frame-card-1.svg') 0 0 / 100% 100% no-repeat;
+  mask: url('/img/sketch/frame-card-1.svg') 0 0 / 100% 100% no-repeat;
+}
+
+.col:nth-child(even) > .card::before {
+  -webkit-mask-image: url('/img/sketch/frame-card-2.svg');
+  mask-image: url('/img/sketch/frame-card-2.svg');
+}
+
+.button::before {
+  -webkit-mask-image: url('/img/sketch/frame-button.svg');
+  mask-image: url('/img/sketch/frame-button.svg');
+}
+
+.button + .button::before {
+  -webkit-mask-image: url('/img/sketch/frame-button-2.svg');
+  mask-image: url('/img/sketch/frame-button-2.svg');
+}
+
+/* ─── Cards (Welcome page) ───────────────────────────────── */
+.card {
+  overflow: visible;
+  background: transparent;
+  box-shadow: none;
+  border-radius: 2px;
+  height: 100%;
+}
+
+.card__header h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  letter-spacing: -0.01em;
+}
+
+.card__body p {
+  color: var(--mc-muted-fg);
+}
+
+.card__footer {
+  margin-top: auto;
+}
+
+/* ─── Buttons ────────────────────────────────────────────── */
+/* Primary: ink fill just inside an ink frame (pencil in dark, with a strip of paper
+   between them). Secondary: transparent, pencil frame. As SketchButton on the site. */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  height: 2.75rem;
+  padding: 0 1.25rem;
+  border-radius: 2px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1;
+  transition: background-color var(--ifm-transition-fast);
+}
+
+.button--sm {
+  height: 2.25rem;
+  padding: 0 1rem;
+}
+
+.button.button--primary {
+  border: 1px solid transparent;
+  background-clip: padding-box;
+  background-color: var(--mc-ink);
+  color: var(--mc-paper);
+}
+
+.button.button--primary::before {
+  inset: -4px;
+  background-color: var(--mc-ink);
+}
+
+.button.button--primary:hover {
+  background-color: color-mix(in oklab, var(--mc-ink) 85%, transparent);
+  color: var(--mc-paper);
+}
+
+[data-theme='dark'] .button.button--primary {
+  border-width: 3px;
+}
+
+[data-theme='dark'] .button.button--primary::before {
+  background-color: var(--mc-pencil);
+}
+
+.button.button--secondary,
+.button.button--outline {
+  border: 0;
+  background-color: transparent;
+  color: var(--mc-ink);
+}
+
+.button.button--secondary:hover,
+.button.button--outline:hover {
+  background-color: var(--mc-muted);
+  color: var(--mc-ink);
+}
+
+.button:focus-visible {
+  outline-offset: 5px;
+}
+
 /* ─── Navbar ─────────────────────────────────────────────── */
 /* As the main site's SiteNav: 72px, translucent paper with blur, a hairline below,
    content on the same 1280px container. */
