@@ -36,24 +36,23 @@ const config = {
 
   onBrokenLinks: 'throw',
 
-  // Same fonts as the main site (marvellouscode.works): Geist for text, Geist Mono for
-  // code. Like the site's boot script, the inline script marks <html> before the first
-  // paint (an attribute: React owns the class list), which turns on the one-off sketch
+  // Fonts are self-hosted (static/fonts/fonts.css), so no font CDN is
+  // contacted. Like the site's boot script, the inline script marks <html> before the
+  // first paint (an attribute: React owns the class list), which turns on the one-off sketch
   // animations in custom.css; without JavaScript, or with reduced motion, the sketches
   // simply show in their final state.
   headTags: [
-    {tagName: 'link', attributes: {rel: 'preconnect', href: 'https://fonts.googleapis.com'}},
-    {
-      tagName: 'link',
-      attributes: {rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: 'anonymous'},
-    },
     {
       tagName: 'link',
       attributes: {
-        rel: 'stylesheet',
-        href: 'https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap',
+        rel: 'preload',
+        href: '/fonts/geist-latin-400-normal.woff2',
+        as: 'font',
+        type: 'font/woff2',
+        crossorigin: 'anonymous',
       },
     },
+    {tagName: 'link', attributes: {rel: 'stylesheet', href: '/fonts/fonts.css'}},
     {
       tagName: 'script',
       attributes: {},

@@ -3,7 +3,7 @@
  *
  * Same family as the main site (marvellouscode.works, src/styles.css): drawing paper
  * with a faint grain, ink text, the logo red as the only accent, Geist for text and
- * Geist Mono for code (loaded in docusaurus.config.js). The --mc-* tokens below copy
+ * Geist Mono for code (self-hosted: static/fonts/fonts.css). The --mc-* tokens below copy
  * the main site's values; Infima's variables are mapped onto them, so the theme's
  * components pick them up without overrides.
  */
