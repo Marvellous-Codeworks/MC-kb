@@ -552,6 +552,16 @@ hr {
   height: 18px;
 }
 
+/* Mobile menu header: theme toggle next to the close button, on the right. */
+.navbar-sidebar__brand div:has(> button[class*='toggleButton']) {
+  margin-left: auto;
+  margin-right: 0.5rem !important;
+}
+
+.navbar-sidebar__brand .navbar-sidebar__close {
+  margin-left: 0;
+}
+
 /* backdrop-filter would make the navbar the containing block of the fixed mobile
    menu and cut it to the bar's height: drop it while the menu is open. */
 .navbar.navbar-sidebar--show {
@@ -646,6 +656,21 @@ a.navbar__link svg,
 @media (max-width: 996px) {
   .navbar {
     --ifm-navbar-padding-horizontal: 1rem;
+  }
+}
+
+/* Small screens: the initials, as the main site's BrandInitials (below 40rem). The
+   full name stays in the page at font-size 0, so the link keeps its accessible name;
+   the "MC" is decorative (empty alt text on the generated content). */
+@media (max-width: 39.99rem) {
+  .navbar__brand .navbar__title {
+    font-size: 0;
+  }
+
+  .navbar__brand .navbar__title::before {
+    content: 'MC';
+    content: 'MC' / '';
+    font-size: 15px;
   }
 }
 
