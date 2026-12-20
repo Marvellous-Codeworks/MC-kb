@@ -4,7 +4,7 @@
 // There are various equivalent ways to declare your Docusaurus config.
 // See: https://docusaurus.io/docs/api/docusaurus-config
 
-import {themes as prismThemes} from 'prism-react-renderer';
+import {lightCodeTheme, darkCodeTheme} from './src/data/prismThemes.js';
 import path from 'node:path';
 // `name` is the folder under projects/ and the route segment under /docs; the plugin id is
 // its lowercase form. `label` is the name shown to readers.
@@ -35,6 +35,23 @@ const config = {
   // projectName: 'MarvellousSuspender',
 
   onBrokenLinks: 'throw',
+
+  // Same fonts as the main site (marvellouscode.works): Geist for text, Geist Mono for
+  // code.
+  headTags: [
+    {tagName: 'link', attributes: {rel: 'preconnect', href: 'https://fonts.googleapis.com'}},
+    {
+      tagName: 'link',
+      attributes: {rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: 'anonymous'},
+    },
+    {
+      tagName: 'link',
+      attributes: {
+        rel: 'stylesheet',
+        href: 'https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap',
+      },
+    },
+  ],
 
   // Even if you don't use internationalization, you can use this field to set
   // useful metadata like html lang. For example, if your site is Chinese, you
@@ -342,8 +359,8 @@ const config = {
         </div>`
       },
       prism: {
-        theme: prismThemes.github,
-        darkTheme: prismThemes.dracula,
+        theme: lightCodeTheme,
+        darkTheme: darkCodeTheme,
       },
     }),
 };
