@@ -197,111 +197,236 @@ hr {
 }
 
 /* ─── Navbar ─────────────────────────────────────────────── */
-.navbar__title {
-  font-weight: 700;
+/* As the main site's SiteNav: 72px, translucent paper with blur, a hairline below,
+   content on the same 1280px container. */
+.navbar {
+  background-color: color-mix(in oklab, var(--mc-paper) 80%, transparent);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--mc-border);
 }
 
+.navbar__inner {
+  max-width: calc(1280px - 3rem);
+  margin-inline: auto;
+}
+
+.navbar__brand {
+  gap: 0.75rem;
+  color: var(--mc-ink);
+}
+
+.navbar__brand:hover {
+  color: var(--mc-ink);
+}
+
+.navbar__logo {
+  height: 1.5rem;
+  margin-right: 0;
+}
+
+.navbar__title {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.navbar__item.navbar__link,
+.navbar__item > .navbar__link {
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.navbar__link:hover,
+.navbar__link--active {
+  text-decoration: underline;
+  text-decoration-color: var(--mc-brand);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+.navbar__link--active:not(:hover) {
+  text-decoration: none;
+}
+
+/* Dropdowns that match the current section (Docs) are marked "active". */
+.navbar__link.active {
+  color: var(--ifm-navbar-link-active-color);
+}
+
+/* The rule between products and resources, as on the site. */
 .navbar-separator {
   display: inline-block;
   width: 1px;
-  height: 1.1rem;
-  background: #cbd5e1;
-  margin: 0 0.85rem;
+  height: 1.25rem;
+  background: var(--mc-border);
+  margin: 0 0.75rem;
   vertical-align: middle;
 }
 
-[data-theme='dark'] .navbar-separator {
-  background: rgba(255, 255, 255, 0.15);
+/* In the mobile menu the rule runs across, between the groups of links. */
+.navbar-sidebar .navbar-separator {
+  display: block;
+  width: auto;
+  height: 1px;
+  margin: 0.5rem 0.75rem;
 }
 
-/* ─── GitHub / Chrome Store / RSS icon buttons ───────────── */
+.navbar-sidebar .header-github-link,
+.navbar-sidebar .header-rss-link {
+  margin: 0.25rem 0 0.25rem 0.75rem;
+}
+
+/* Dropdowns (Docs, Download, versions): a sheet of the same paper. */
+.navbar .dropdown__menu {
+  border: 1px solid var(--mc-border);
+  border-radius: 10px;
+  background-color: var(--mc-paper);
+  background-image: var(--mc-grain);
+  box-shadow: 0 18px 32px -20px color-mix(in oklab, var(--mc-ink) 40%, transparent);
+  padding: 0.35rem;
+}
+
+.dropdown__link {
+  font-size: 0.875rem;
+  border-radius: 6px;
+}
+
+.dropdown__link:hover,
+.dropdown__link--active {
+  color: var(--mc-ink);
+}
+
+.dropdown__link--active {
+  background-color: var(--mc-muted);
+  font-weight: 500;
+}
+
+/* Icon buttons (RSS, GitHub, theme, mobile menu): the site's NAV_ICON_BUTTON, 36px
+   square, hairline border, muted icon that turns ink on hover. */
 .header-github-link,
-.header-chrome-link,
+.header-rss-link,
+.navbar__toggle,
+.navbar button[class*='toggleButton'],
+.navbar-sidebar__close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid var(--mc-border);
+  border-radius: 8px;
+  background: var(--mc-card);
+  color: var(--mc-muted-fg);
+  transition: color var(--ifm-transition-fast);
+}
+
+.header-github-link,
 .header-rss-link {
   font-size: 0;
-}
-
-.header-github-link::before,
-.header-chrome-link::before,
-.header-rss-link::before {
-  content: '';
-  display: block;
-  width: 22px;
-  height: 22px;
-  background-size: contain;
-  background-position: center;
-  background-repeat: no-repeat;
-}
-
-.header-github-link::before {
-  background-image: url('/img/icon-github.svg');
-}
-
-[data-theme='dark'] .header-github-link::before {
-  filter: invert(1);
-}
-
-.header-chrome-link::before {
-  background-image: url('/img/icon-chrome-store-2022.svg');
-}
-
-.header-rss-link::before {
-  background-image: url('/img/icon-rss.svg');
-}
-
-[data-theme='dark'] .header-rss-link::before {
-  filter: invert(1);
-}
-
-.header-github-link svg[class*='iconExternalLink'],
-.header-chrome-link svg[class*='iconExternalLink'],
-.header-rss-link svg[class*='iconExternalLink'] {
-  display: none;
+  margin-left: 0.5rem;
 }
 
 .header-github-link:hover,
-.header-chrome-link:hover,
-.header-rss-link:hover {
-  opacity: 0.75;
+.header-rss-link:hover,
+.navbar__toggle:hover,
+.navbar button[class*='toggleButton']:hover,
+.navbar-sidebar__close:hover {
+  color: var(--mc-ink);
+  background: var(--mc-card);
+  text-decoration: none;
 }
 
-/* ─── Footer ─────────────────────────────────────────────── */
-.footer {
-  border-top: 1px solid #e2e8f0;
+.header-github-link::before,
+.header-rss-link::before {
+  content: '';
+  display: block;
+  width: 18px;
+  height: 18px;
+  background-color: currentColor;
+  -webkit-mask: var(--icon) center / contain no-repeat;
+  mask: var(--icon) center / contain no-repeat;
 }
 
-[data-theme='dark'] .footer {
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+.header-github-link {
+  --icon: url('/img/icon-github.svg');
 }
 
-/* Compact footer: smaller text and tighter spacing. */
-.footer {
-  --ifm-footer-padding-vertical: 1.75rem;
+.header-rss-link {
+  --icon: url('/img/icon-rss.svg');
 }
 
-.footer__title {
-  font-size: 0.8rem;
-  margin-bottom: 0.4rem;
+/* The theme toggle already cycles light, dark and system (respectPrefersColorScheme),
+   like the site's ThemeCycleButton: only its look changes. */
+.navbar div:has(> button[class*='toggleButton']) {
+  width: auto;
+  height: auto;
 }
 
-.footer__link-item {
-  font-size: 0.8rem;
-  line-height: 1.4;
+.navbar [class*='colorModeToggle'] {
+  margin-left: 0.5rem;
 }
 
-.footer__item {
-  line-height: 1.5;
-  margin: 0;
-  padding-block: 0.1rem;
+.navbar button[class*='toggleButton'] svg,
+.navbar__toggle svg,
+.navbar-sidebar__close svg {
+  width: 18px;
+  height: 18px;
 }
 
-.footer__copyright p {
-  margin-bottom: 0.4rem;
+/* backdrop-filter would make the navbar the containing block of the fixed mobile
+   menu and cut it to the bar's height: drop it while the menu is open. */
+.navbar.navbar-sidebar--show {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }
 
-/* Hide external-link icons in footer links only. */
-.footer .footer__link-item svg[class*='iconExternalLink'] {
-  display: none;
+/* Infima shows the menu button only below 997px. */
+.navbar__toggle {
+  margin-right: 0.75rem;
+}
+
+@media (min-width: 997px) {
+  .navbar__toggle {
+    display: none;
+  }
+}
+
+/* Search box: the same quiet field as the icon buttons. */
+.navbar .DocSearch-Button {
+  height: 36px;
+  margin-left: 0.5rem;
+  border: 1px solid var(--mc-border);
+  border-radius: 8px;
+  background: var(--mc-card);
+  color: var(--mc-muted-fg);
+  box-shadow: none;
+}
+
+.navbar .DocSearch-Button:hover,
+.navbar .DocSearch-Button:active,
+.navbar .DocSearch-Button:focus {
+  border-color: var(--mc-border);
+  background: var(--mc-card);
+  color: var(--mc-ink);
+  box-shadow: none;
+}
+
+.navbar .DocSearch-Button .DocSearch-Search-Icon {
+  color: currentColor;
+}
+
+.navbar .DocSearch-Button-Placeholder {
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.navbar .DocSearch-Button-Key {
+  border: 1px solid var(--mc-border);
+  background: var(--mc-muted);
+  box-shadow: none;
+  color: var(--mc-muted-fg);
 }
 
 /* Remove external link icon from navbar and dropdown items */
@@ -311,13 +436,13 @@ a.navbar__link svg,
   display: none;
 }
 
-/* Navbar between the mobile breakpoint (996px) and wide screens: Docusaurus
-   shows the hamburger menu only below 997px, so in this range the items are
-   compacted instead of overlapping. Same block in Nebula.KB and MC-KB. */
 .navbar__link {
   white-space: nowrap;
 }
 
+/* Navbar between the mobile breakpoint (996px) and wide screens: Docusaurus
+   shows the hamburger menu only below 997px, so in this range the items are
+   compacted instead of overlapping. Same block in Nebula.KB and MC-KB. */
 @media (min-width: 997px) and (max-width: 1399px) {
   .navbar {
     --ifm-navbar-item-padding-horizontal: 0.5rem;
@@ -339,6 +464,55 @@ a.navbar__link svg,
   .navbar__title {
     display: none;
   }
+}
+
+@media (max-width: 996px) {
+  .navbar {
+    --ifm-navbar-padding-horizontal: 1rem;
+  }
+}
+
+/* Mobile menu: the page paper and grain. */
+.navbar-sidebar {
+  background-color: var(--mc-paper);
+  background-image: var(--mc-grain);
+}
+
+.navbar-sidebar__brand {
+  box-shadow: none;
+  border-bottom: 1px solid var(--mc-border);
+}
+
+/* ─── DocSearch modal ────────────────────────────────────── */
+html[data-theme] {
+  --docsearch-primary-color: var(--mc-brand);
+  --docsearch-soft-primary-color: var(--mc-brand-soft);
+  --docsearch-text-color: var(--mc-ink);
+  --docsearch-secondary-text-color: var(--mc-muted-fg);
+  --docsearch-muted-color: var(--mc-muted-fg);
+  --docsearch-icon-color: var(--mc-muted-fg);
+  --docsearch-focus-color: var(--mc-brand);
+  --docsearch-highlight-color: var(--mc-brand);
+  --docsearch-hit-highlight-color: var(--mc-brand-soft);
+  --docsearch-container-background: color-mix(in oklab, oklch(0.18 0.006 265) 45%, transparent);
+  --docsearch-modal-background: var(--mc-paper);
+  --docsearch-modal-shadow: 0 24px 48px -24px color-mix(in oklab, oklch(0.18 0.006 265) 45%, transparent);
+  --docsearch-searchbox-background: var(--mc-card);
+  --docsearch-searchbox-focus-background: var(--mc-card);
+  --docsearch-search-button-background: var(--mc-card);
+  --docsearch-search-button-text-color: var(--mc-muted-fg);
+  --docsearch-hit-color: var(--mc-ink);
+  --docsearch-hit-background: var(--mc-card);
+  --docsearch-hit-shadow: inset 0 0 0 1px var(--mc-border);
+  --docsearch-footer-background: var(--mc-paper);
+  --docsearch-footer-shadow: inset 0 1px 0 var(--mc-border);
+  --docsearch-key-background: var(--mc-muted);
+  --docsearch-key-color: var(--mc-muted-fg);
+  --docsearch-key-pressed-shadow: none;
+  --docsearch-logo-color: var(--mc-muted-fg);
+  --docsearch-dropdown-menu-background: var(--mc-paper);
+  --docsearch-dropdown-menu-item-hover-background: var(--mc-muted);
+  --docsearch-background-color: var(--mc-paper);
 }
 
 /* ─── Layout width ───────────────────────────────────────── */
@@ -626,6 +800,152 @@ a[class*='tag_']:hover {
   border-color: var(--mc-pencil);
   color: var(--mc-ink);
   text-decoration: none;
+}
+
+/* ─── Footer ─────────────────────────────────────────────── */
+/* As the main site's SiteFooter: card surface, brand and tagline on the left, link
+   columns on the right, copyright under a rule. Layout in src/theme/Footer/Layout. */
+.footer {
+  border-top: 1px solid var(--mc-border);
+  padding: 5rem 0;
+}
+
+.footer > .container {
+  max-width: 1280px;
+  padding-inline: 1.5rem;
+}
+
+.footer__top {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+.footer__brand {
+  flex: 0 0 auto;
+  max-width: 20rem;
+}
+
+.footer__brand-name {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--mc-ink);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.footer__brand-name img {
+  width: 1rem;
+  height: 1rem;
+}
+
+.footer__tagline {
+  margin: 1.5rem 0 0;
+  color: var(--mc-muted-fg);
+  font-size: 0.875rem;
+  line-height: 1.625;
+}
+
+.footer__links.row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.5rem 2rem;
+  margin: 0;
+  flex: 1 1 auto;
+}
+
+.footer__links .footer__col {
+  padding: 0;
+  max-width: none;
+  margin: 0;
+}
+
+.footer__title {
+  margin-bottom: 1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.4;
+}
+
+.footer__item {
+  margin: 0;
+  padding: 0;
+  line-height: 1.5;
+}
+
+.footer__item + .footer__item {
+  margin-top: 0.5rem;
+}
+
+.footer__link-item {
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.footer__link-item:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--mc-brand);
+  text-underline-offset: 4px;
+}
+
+/* Hide external-link icons in footer links only. */
+.footer .footer__link-item svg[class*='iconExternalLink'] {
+  display: none;
+}
+
+.footer__bottom {
+  margin-top: 4rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--mc-border);
+  text-align: left;
+}
+
+.footer__copyright {
+  max-width: 56rem;
+  color: var(--mc-muted-fg);
+  font-size: 0.75rem;
+  line-height: 1.625;
+}
+
+.footer__copyright p {
+  margin: 0 0 0.5rem;
+}
+
+.footer__copyright p:first-child {
+  margin-bottom: 1rem;
+}
+
+.footer__copyright a {
+  color: inherit;
+}
+
+.footer__copyright a:hover {
+  color: var(--mc-ink);
+}
+
+@media (min-width: 640px) {
+  .footer__links.row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1100px) {
+  .footer__top {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+
+  .footer__brand {
+    flex-basis: 16rem;
+  }
+
+  .footer__links.row {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    max-width: 58rem;
+  }
 }
 
 /* ─── Blog ───────────────────────────────────────────────── */
