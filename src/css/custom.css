@@ -1,425 +1,619 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+/*
+ * Marvellous Codeworks KB, "sketchbook" theme.
+ *
+ * Same family as the main site (marvellouscode.works, src/styles.css): drawing paper
+ * with a faint grain, ink text, the logo red as the only accent, Geist for text and
+ * Geist Mono for code (loaded in docusaurus.config.js). The --mc-* tokens below copy
+ * the main site's values; Infima's variables are mapped onto them, so the theme's
+ * components pick them up without overrides.
+ */
 
-/* ─── Light mode ─────────────────────────────────────────── */
+/* ─── Tokens ─────────────────────────────────────────────── */
 :root {
-  --ifm-font-family-base: 'Inter', ui-sans-serif, system-ui, sans-serif;
-  --ifm-font-family-monospace: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  --mc-paper: oklch(0.993 0.002 100);
+  --mc-ink: oklch(0.18 0.006 265);
+  --mc-card: oklch(1 0 0);
+  --mc-muted: oklch(0.97 0.002 265);
+  --mc-muted-fg: oklch(0.5 0.017 265);
+  --mc-border: oklch(0.92 0.004 265);
+  --mc-brand: oklch(0.5 0.17 25);
+  --mc-brand-strong: oklch(0.43 0.16 25);
+  --mc-brand-soft: oklch(0.96 0.02 25);
+  --mc-pencil: oklch(0.42 0.01 265);
+  --mc-pen: oklch(0.52 0.19 262);
+  --mc-highlighter: oklch(0.9 0.16 95 / 0.75);
+  --mc-grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .025 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
 
-  --ifm-color-primary: #0f766e;
-  --ifm-color-primary-dark: #0e6b64;
-  --ifm-color-primary-darker: #0d645e;
-  --ifm-color-primary-darkest: #0b534e;
-  --ifm-color-primary-light: #108175;
-  --ifm-color-primary-lighter: #11887b;
-  --ifm-color-primary-lightest: #13a291;
+  /* Admonitions: one hue each, all from the sketchbook (pencil, ballpoint, highlighter, red). */
+  --mc-note: var(--mc-pencil);
+  --mc-note-bg: oklch(0.97 0.002 265 / 0.7);
+  --mc-info: var(--mc-pen);
+  --mc-info-bg: oklch(0.96 0.025 262 / 0.6);
+  --mc-tip: oklch(0.52 0.11 85);
+  --mc-tip-bg: oklch(0.9 0.16 95 / 0.1);
+  --mc-tip-edge: oklch(0.82 0.16 92);
+  --mc-warning: oklch(0.55 0.15 55);
+  --mc-warning-bg: oklch(0.96 0.04 65 / 0.7);
+  --mc-danger: var(--mc-brand);
+  --mc-danger-bg: oklch(0.96 0.02 25 / 0.8);
 
-  --ifm-background-color: #f8fafc;
-  --ifm-navbar-background-color: #ffffff;
-  --ifm-footer-background-color: #f1f5f9;
+  --ifm-font-family-base: 'Geist', ui-sans-serif, system-ui, sans-serif;
+  --ifm-font-family-monospace: 'Geist Mono', ui-monospace, SFMono-Regular, monospace;
+  --ifm-heading-font-weight: 600;
+  --ifm-font-weight-bold: 600;
+  --ifm-h1-font-size: 2.5rem;
+  --ifm-h2-font-size: 1.75rem;
+  --ifm-h3-font-size: 1.3rem;
+  --ifm-heading-line-height: 1.2;
 
-  --ifm-code-font-size: 95%;
-  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
+  --ifm-color-primary: var(--mc-brand);
+  --ifm-color-primary-dark: oklch(0.46 0.165 25);
+  --ifm-color-primary-darker: var(--mc-brand-strong);
+  --ifm-color-primary-darkest: oklch(0.38 0.15 25);
+  --ifm-color-primary-light: oklch(0.54 0.17 25);
+  --ifm-color-primary-lighter: oklch(0.58 0.17 25);
+  --ifm-color-primary-lightest: oklch(0.64 0.16 25);
+
+  --ifm-background-color: var(--mc-paper);
+  --ifm-background-surface-color: var(--mc-paper);
+  --ifm-font-color-base: var(--mc-ink);
+  --ifm-heading-color: var(--mc-ink);
+  --ifm-color-content: var(--mc-ink);
+  --ifm-color-content-secondary: var(--mc-muted-fg);
+  --ifm-link-color: var(--mc-brand);
+  --ifm-link-hover-color: var(--mc-brand-strong);
+  --ifm-toc-border-color: var(--mc-border);
+  --ifm-hr-border-color: var(--mc-border);
+  --ifm-blockquote-border-color: var(--mc-border);
+  --ifm-blockquote-color: var(--mc-muted-fg);
+
+  --ifm-container-width-xl: 1280px;
+
+  --ifm-navbar-height: calc(4.5rem + 1px);
+  --ifm-navbar-shadow: none;
+  --ifm-navbar-padding-horizontal: 1.5rem;
+  --ifm-navbar-item-padding-horizontal: 1rem;
+  --ifm-navbar-link-color: var(--mc-muted-fg);
+  --ifm-navbar-link-hover-color: var(--mc-ink);
+  --ifm-navbar-link-active-color: var(--mc-ink);
+  --ifm-dropdown-background-color: var(--mc-paper);
+  --ifm-dropdown-link-color: var(--mc-muted-fg);
+  --ifm-dropdown-hover-background-color: var(--mc-muted);
+
+  --ifm-menu-color: var(--mc-muted-fg);
+  --ifm-menu-color-active: var(--mc-ink);
+  --ifm-menu-color-background-active: transparent;
+  --ifm-menu-color-background-hover: var(--mc-muted);
+
+  --ifm-breadcrumb-color-active: var(--mc-ink);
+  --ifm-breadcrumb-item-background-active: var(--mc-muted);
+
+  --ifm-card-background-color: transparent;
+  --ifm-card-border-radius: 2px;
+
+  --ifm-table-border-color: var(--mc-border);
+  --ifm-table-head-background: var(--mc-muted);
+  --ifm-table-head-color: var(--mc-ink);
+  --ifm-table-stripe-background: oklch(0.97 0.002 265 / 0.45);
+
+  --ifm-code-background: var(--mc-muted);
+  --ifm-code-border-radius: 6px;
+  --ifm-code-font-size: 90%;
+  --docusaurus-highlighted-code-line-bg: oklch(0.9 0.16 95 / 0.3);
+
+  --ifm-footer-background-color: var(--mc-card);
+  --ifm-footer-color: var(--mc-muted-fg);
+  --ifm-footer-link-color: var(--mc-muted-fg);
+  --ifm-footer-link-hover-color: var(--mc-ink);
+  --ifm-footer-title-color: var(--mc-ink);
 }
 
-/* ─── Dark mode ──────────────────────────────────────────── */
+/* Dark: graphite, not black, as on the main site. */
 [data-theme='dark'] {
-  --ifm-color-primary: #2dd4bf;
-  --ifm-color-primary-dark: #26c9b4;
-  --ifm-color-primary-darker: #22c5b0;
-  --ifm-color-primary-darkest: #1ab9a3;
-  --ifm-color-primary-light: #3ad9c4;
-  --ifm-color-primary-lighter: #45ddca;
-  --ifm-color-primary-lightest: #5ee4d3;
+  --mc-paper: oklch(0.17 0.005 265);
+  --mc-ink: oklch(0.96 0.003 265);
+  --mc-card: oklch(0.2 0.006 265);
+  --mc-muted: oklch(0.23 0.006 265);
+  --mc-muted-fg: oklch(0.72 0.012 265);
+  --mc-border: oklch(1 0 0 / 0.09);
+  --mc-brand: oklch(0.7 0.16 25);
+  --mc-brand-strong: oklch(0.78 0.13 25);
+  --mc-brand-soft: oklch(0.3 0.06 25);
+  --mc-pencil: oklch(0.75 0.01 265);
+  --mc-pen: oklch(0.72 0.14 262);
+  --mc-highlighter: oklch(0.75 0.15 95 / 0.35);
+  --mc-grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .05 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
 
-  --ifm-background-color: #1a1a1a;
-  --ifm-navbar-background-color: #1e1e1e;
-  --ifm-footer-background-color: #141414;
+  --mc-note-bg: oklch(0.23 0.006 265 / 0.6);
+  --mc-info-bg: oklch(0.72 0.14 262 / 0.08);
+  --mc-tip: oklch(0.86 0.14 95);
+  --mc-tip-bg: oklch(0.75 0.15 95 / 0.09);
+  --mc-tip-edge: oklch(0.75 0.15 95 / 0.7);
+  --mc-warning: oklch(0.78 0.14 60);
+  --mc-warning-bg: oklch(0.78 0.14 60 / 0.09);
+  --mc-danger-bg: oklch(0.7 0.16 25 / 0.1);
 
-  --ifm-color-content: #f3f4f5;
-  --ifm-color-content-secondary: rgba(243, 244, 245, 0.55);
+  --ifm-color-primary-dark: oklch(0.66 0.16 25);
+  --ifm-color-primary-darker: oklch(0.63 0.16 25);
+  --ifm-color-primary-darkest: oklch(0.58 0.16 25);
+  --ifm-color-primary-light: oklch(0.74 0.15 25);
+  --ifm-color-primary-lighter: var(--mc-brand-strong);
+  --ifm-color-primary-lightest: oklch(0.84 0.1 25);
 
-  --ifm-card-background-color: #1e1e1e;
-  --ifm-toc-border-color: rgba(255, 255, 255, 0.10);
-  --ifm-hr-border-color: rgba(255, 255, 255, 0.10);
+  --ifm-table-stripe-background: oklch(1 0 0 / 0.025);
+  --docusaurus-highlighted-code-line-bg: oklch(0.75 0.15 95 / 0.16);
+}
 
-  --docusaurus-highlighted-code-line-bg: rgba(255, 255, 255, 0.08);
+/* ─── Paper, type, selection, focus ──────────────────────── */
+html {
+  background-color: var(--mc-paper);
+}
+
+body {
+  background-color: var(--mc-paper);
+  background-image: var(--mc-grain);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: var(--mc-brand-soft);
+  color: var(--mc-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--mc-brand);
+  outline-offset: 2px;
+}
+
+h1 {
+  letter-spacing: -0.03em;
+}
+
+h2 {
+  letter-spacing: -0.02em;
+}
+
+h3,
+h4 {
+  letter-spacing: -0.01em;
+}
+
+hr {
+  background-color: var(--mc-border);
+}
+
+/* Prose links: logo red with a soft underline, so they don't rely on colour alone. */
+.markdown a:not(.button):not(.hash-link),
+.footer__copyright a {
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, currentColor 35%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.markdown a:not(.button):not(.hash-link):hover {
+  text-decoration-color: currentColor;
+}
+
+/* ─── Sketch: yellow highlighter under page titles ───────── */
+/* Two marker passes, as in the main site's Highlight. Static by default; drawn once
+   on load when the head script has set data-sketch-js and motion is welcome. */
+.sketch-highlight {
+  background-image:
+    linear-gradient(var(--mc-highlighter), var(--mc-highlighter)),
+    linear-gradient(
+      color-mix(in oklab, var(--mc-highlighter) 55%, transparent),
+      color-mix(in oklab, var(--mc-highlighter) 55%, transparent)
+    );
+  background-repeat: no-repeat;
+  background-position:
+    0 92%,
+    0 82%;
+  background-size:
+    100% 0.34em,
+    100% 0.48em;
+  padding-inline: 0.08em;
+  margin-inline: -0.08em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-sketch-js] .sketch-highlight {
+    animation: sketch-marker 900ms linear 250ms both;
+  }
+}
+
+/* Fast first pass with a small overshoot, then the slower second pass. */
+@keyframes sketch-marker {
+  0% {
+    background-size:
+      0% 0.34em,
+      0% 0.48em;
+    animation-timing-function: cubic-bezier(0.3, 0.6, 0.4, 1);
+  }
+  34% {
+    background-size:
+      103% 0.34em,
+      0% 0.48em;
+    animation-timing-function: ease-in-out;
+  }
+  42% {
+    background-size:
+      100% 0.34em,
+      0% 0.48em;
+    animation-timing-function: cubic-bezier(0.2, 0.5, 0.3, 1);
+  }
+  100% {
+    background-size:
+      100% 0.34em,
+      100% 0.48em;
+  }
+}
+
+/* ─── Sketch: pencil frames ──────────────────────────────── */
+/* A hand-drawn rectangle (static/img/sketch, same wobble as the main site's
+   PencilFrame) used as a mask over a pseudo element, so it takes the theme colour. */
+.card,
+.button {
+  position: relative;
+}
+
+.card::before,
+.button::before {
+  content: '';
+  position: absolute;
+  inset: -5px;
+  pointer-events: none;
+  background-color: var(--mc-pencil);
+  -webkit-mask: url('/img/sketch/frame-card-1.svg') 0 0 / 100% 100% no-repeat;
+  mask: url('/img/sketch/frame-card-1.svg') 0 0 / 100% 100% no-repeat;
+}
+
+.col:nth-child(even) > .card::before {
+  -webkit-mask-image: url('/img/sketch/frame-card-2.svg');
+  mask-image: url('/img/sketch/frame-card-2.svg');
+}
+
+.button::before {
+  -webkit-mask-image: url('/img/sketch/frame-button.svg');
+  mask-image: url('/img/sketch/frame-button.svg');
+}
+
+.button + .button::before {
+  -webkit-mask-image: url('/img/sketch/frame-button-2.svg');
+  mask-image: url('/img/sketch/frame-button-2.svg');
+}
+
+/* ─── Cards (Welcome page) ───────────────────────────────── */
+.card {
+  overflow: visible;
+  background: transparent;
+  box-shadow: none;
+  border-radius: 2px;
+  height: 100%;
+}
+
+.card__header h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  letter-spacing: -0.01em;
+}
+
+.card__body p {
+  color: var(--mc-muted-fg);
+}
+
+.card__footer {
+  margin-top: auto;
+}
+
+/* ─── Buttons ────────────────────────────────────────────── */
+/* Primary: ink fill just inside an ink frame (pencil in dark, with a strip of paper
+   between them). Secondary: transparent, pencil frame. As SketchButton on the site. */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  height: 2.75rem;
+  padding: 0 1.25rem;
+  border-radius: 2px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1;
+  transition: background-color var(--ifm-transition-fast);
+}
+
+.button--sm {
+  height: 2.25rem;
+  padding: 0 1rem;
+}
+
+.button.button--primary {
+  border: 1px solid transparent;
+  background-clip: padding-box;
+  background-color: var(--mc-ink);
+  color: var(--mc-paper);
+}
+
+.button.button--primary::before {
+  inset: -4px;
+  background-color: var(--mc-ink);
+}
+
+.button.button--primary:hover {
+  background-color: color-mix(in oklab, var(--mc-ink) 85%, transparent);
+  color: var(--mc-paper);
+}
+
+[data-theme='dark'] .button.button--primary {
+  border-width: 3px;
+}
+
+[data-theme='dark'] .button.button--primary::before {
+  background-color: var(--mc-pencil);
+}
+
+.button.button--secondary,
+.button.button--outline {
+  border: 0;
+  background-color: transparent;
+  color: var(--mc-ink);
+}
+
+.button.button--secondary:hover,
+.button.button--outline:hover {
+  background-color: var(--mc-muted);
+  color: var(--mc-ink);
+}
+
+.button:focus-visible {
+  outline-offset: 5px;
 }
 
 /* ─── Navbar ─────────────────────────────────────────────── */
-.navbar__title {
-  font-weight: 700;
+/* As the main site's SiteNav: 72px, translucent paper with blur, a hairline below,
+   content on the same 1280px container. */
+.navbar {
+  background-color: color-mix(in oklab, var(--mc-paper) 80%, transparent);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--mc-border);
 }
 
+.navbar__inner {
+  max-width: calc(1280px - 3rem);
+  margin-inline: auto;
+}
+
+.navbar__brand {
+  gap: 0.75rem;
+  color: var(--mc-ink);
+}
+
+.navbar__brand:hover {
+  color: var(--mc-ink);
+}
+
+.navbar__logo {
+  height: 1.5rem;
+  margin-right: 0;
+}
+
+.navbar__title {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.navbar__item.navbar__link,
+.navbar__item > .navbar__link {
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.navbar__link:hover,
+.navbar__link--active {
+  text-decoration: underline;
+  text-decoration-color: var(--mc-brand);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+.navbar__link--active:not(:hover) {
+  text-decoration: none;
+}
+
+/* Dropdowns that match the current section (Docs) are marked "active". */
+.navbar__link.active {
+  color: var(--ifm-navbar-link-active-color);
+}
+
+/* The rule between products and resources, as on the site. */
 .navbar-separator {
   display: inline-block;
   width: 1px;
-  height: 1.1rem;
-  background: #cbd5e1;
-  margin: 0 0.85rem;
+  height: 1.25rem;
+  background: var(--mc-border);
+  margin: 0 0.75rem;
   vertical-align: middle;
 }
 
-[data-theme='dark'] .navbar-separator {
-  background: rgba(255, 255, 255, 0.15);
+/* In the mobile menu the rule runs across, between the groups of links. */
+.navbar-sidebar .navbar-separator {
+  display: block;
+  width: auto;
+  height: 1px;
+  margin: 0.5rem 0.75rem;
 }
 
-/* ─── GitHub / Chrome Store / RSS icon buttons ───────────── */
+.navbar-sidebar .header-github-link,
+.navbar-sidebar .header-rss-link {
+  margin: 0.25rem 0 0.25rem 0.75rem;
+}
+
+/* Dropdowns (Docs, Download, versions): a sheet of the same paper. */
+.navbar .dropdown__menu {
+  border: 1px solid var(--mc-border);
+  border-radius: 10px;
+  background-color: var(--mc-paper);
+  background-image: var(--mc-grain);
+  box-shadow: 0 18px 32px -20px color-mix(in oklab, var(--mc-ink) 40%, transparent);
+  padding: 0.35rem;
+}
+
+.dropdown__link {
+  font-size: 0.875rem;
+  border-radius: 6px;
+}
+
+.dropdown__link:hover,
+.dropdown__link--active {
+  color: var(--mc-ink);
+}
+
+.dropdown__link--active {
+  background-color: var(--mc-muted);
+  font-weight: 500;
+}
+
+/* Icon buttons (RSS, GitHub, theme, mobile menu): the site's NAV_ICON_BUTTON, 36px
+   square, hairline border, muted icon that turns ink on hover. */
 .header-github-link,
-.header-chrome-link,
+.header-rss-link,
+.navbar__toggle,
+.navbar button[class*='toggleButton'],
+.navbar-sidebar__close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid var(--mc-border);
+  border-radius: 8px;
+  background: var(--mc-card);
+  color: var(--mc-muted-fg);
+  transition: color var(--ifm-transition-fast);
+}
+
+.header-github-link,
 .header-rss-link {
   font-size: 0;
-}
-
-.header-github-link::before,
-.header-chrome-link::before,
-.header-rss-link::before {
-  content: '';
-  display: block;
-  width: 22px;
-  height: 22px;
-  background-size: contain;
-  background-position: center;
-  background-repeat: no-repeat;
-}
-
-.header-github-link::before {
-  background-image: url('/img/icon-github.svg');
-}
-
-[data-theme='dark'] .header-github-link::before {
-  filter: invert(1);
-}
-
-.header-chrome-link::before {
-  background-image: url('/img/icon-chrome-store-2022.svg');
-}
-
-.header-rss-link::before {
-  background-image: url('/img/icon-rss.svg');
-}
-
-[data-theme='dark'] .header-rss-link::before {
-  filter: invert(1);
-}
-
-.header-github-link svg[class*='iconExternalLink'],
-.header-chrome-link svg[class*='iconExternalLink'],
-.header-rss-link svg[class*='iconExternalLink'] {
-  display: none;
+  margin-left: 0.5rem;
 }
 
 .header-github-link:hover,
-.header-chrome-link:hover,
-.header-rss-link:hover {
-  opacity: 0.75;
+.header-rss-link:hover,
+.navbar__toggle:hover,
+.navbar button[class*='toggleButton']:hover,
+.navbar-sidebar__close:hover {
+  color: var(--mc-ink);
+  background: var(--mc-card);
+  text-decoration: none;
 }
 
-/* ─── Footer ─────────────────────────────────────────────── */
-.footer {
-  border-top: 1px solid #e2e8f0;
-}
-
-[data-theme='dark'] .footer {
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-/* Compact footer: smaller text and tighter spacing. */
-.footer {
-  --ifm-footer-padding-vertical: 1.75rem;
-}
-
-.footer__title {
-  font-size: 0.8rem;
-  margin-bottom: 0.4rem;
-}
-
-.footer__link-item {
-  font-size: 0.8rem;
-  line-height: 1.4;
-}
-
-.footer__item {
-  line-height: 1.5;
-  margin: 0;
-  padding-block: 0.1rem;
-}
-
-.footer__copyright p {
-  margin-bottom: 0.4rem;
-}
-
-/* Hide external-link icons in footer links only. */
-.footer .footer__link-item svg[class*='iconExternalLink'] {
-  display: none;
-}
-
-/* ─── Blog: full-bleed images ────────────────────────────── */
-.full-bleed {
-  width: 100%;
-  margin: 1.25rem 0;
-}
-
-.full-bleed img {
+.header-github-link::before,
+.header-rss-link::before {
+  content: '';
   display: block;
-  width: 100%;
+  width: 18px;
+  height: 18px;
+  background-color: currentColor;
+  -webkit-mask: var(--icon) center / contain no-repeat;
+  mask: var(--icon) center / contain no-repeat;
+}
+
+.header-github-link {
+  --icon: url('/img/icon-github.svg');
+}
+
+.header-rss-link {
+  --icon: url('/img/icon-rss.svg');
+}
+
+/* The theme toggle already cycles light, dark and system (respectPrefersColorScheme),
+   like the site's ThemeCycleButton: only its look changes. */
+.navbar div:has(> button[class*='toggleButton']) {
+  width: auto;
   height: auto;
 }
 
-.full-bleed figcaption {
-  margin-top: 0.6rem;
-  color: #64748b;
-  font-size: 0.9rem;
+.navbar [class*='colorModeToggle'] {
+  margin-left: 0.5rem;
 }
 
-[data-theme='dark'] .full-bleed figcaption {
-  color: rgba(243, 244, 245, 0.55);
+.navbar button[class*='toggleButton'] svg,
+.navbar__toggle svg,
+.navbar-sidebar__close svg {
+  width: 18px;
+  height: 18px;
 }
 
-/* ─── Blog: title sizing (was too large vs. excerpt/body text) ── */
-.blog-post-page article header h1,
-.blog-list-page article header h2,
-.blog-tags-post-list-page article header h2,
-.blog-authors-posts-page article header h2 {
-  font-size: 1.75rem;
-  line-height: 1.3;
+/* Mobile menu header: theme toggle next to the close button, on the right. */
+.navbar-sidebar__brand div:has(> button[class*='toggleButton']) {
+  margin-left: auto;
+  margin-right: 0.5rem !important;
+}
+
+.navbar-sidebar__brand .navbar-sidebar__close {
+  margin-left: 0;
+}
+
+/* backdrop-filter would make the navbar the containing block of the fixed mobile
+   menu and cut it to the bar's height: drop it while the menu is open. */
+.navbar.navbar-sidebar--show {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* Infima shows the menu button only below 997px. */
+.navbar__toggle {
+  margin-right: 0.75rem;
 }
 
 @media (min-width: 997px) {
-  .blog-post-page article header h1,
-  .blog-list-page article header h2,
-  .blog-tags-post-list-page article header h2,
-  .blog-authors-posts-page article header h2 {
-    font-size: 1.9rem;
+  .navbar__toggle {
+    display: none;
   }
 }
 
-/* ─── Blog: authors list, slightly smaller than the theme default ── */
-.blog-authors-list-page main h1 {
-  font-size: 2.25rem;
+/* Search box: the same quiet field as the icon buttons. */
+.navbar .DocSearch-Button {
+  height: 36px;
+  margin-left: 0.5rem;
+  border: 1px solid var(--mc-border);
+  border-radius: 8px;
+  background: var(--mc-card);
+  color: var(--mc-muted-fg);
+  box-shadow: none;
 }
 
-.blog-authors-list-page .avatar .avatar__photo {
-  --ifm-avatar-photo-size: 4rem;
+.navbar .DocSearch-Button:hover,
+.navbar .DocSearch-Button:active,
+.navbar .DocSearch-Button:focus {
+  border-color: var(--mc-border);
+  background: var(--mc-card);
+  color: var(--mc-ink);
+  box-shadow: none;
 }
 
-.blog-authors-list-page .avatar__name h2 {
-  font-size: 1.2rem;
+.navbar .DocSearch-Button .DocSearch-Search-Icon {
+  color: currentColor;
 }
 
-.blog-authors-list-page .avatar__intro small {
-  font-size: 0.9rem;
+.navbar .DocSearch-Button-Placeholder {
+  font-size: 0.875rem;
+  font-weight: 500;
 }
 
-/* ─── Download page: store cards ─────────────────────────── */
-.store-download-page {
-  border: 1px solid #d9e4f0;
-  border-radius: 16px;
-  background: linear-gradient(180deg, #ffffff 0%, #f5f9ff 100%);
-  padding: 1.4rem;
-  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
-}
-
-[data-theme='dark'] .store-download-page {
-  border-color: rgba(255, 255, 255, 0.08);
-  background: linear-gradient(180deg, #242424 0%, #1e1e1e 100%);
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
-}
-
-.store-hero {
-  display: flex;
-  gap: 1rem;
-  align-items: center;
-  margin-bottom: 1rem;
-  padding-bottom: 1rem;
-  border-bottom: 1px solid #e2e8f0;
-}
-
-[data-theme='dark'] .store-hero {
-  border-bottom-color: rgba(255, 255, 255, 0.08);
-}
-
-.store-hero-icon {
-  width: 62px;
-  height: 62px;
-  border-radius: 12px;
-  background: #fff;
-  border: 1px solid #e2e8f0;
-  padding: 0.5rem;
-  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
-}
-
-[data-theme='dark'] .store-hero-icon {
-  background: #2a2a2a;
-  border-color: rgba(255, 255, 255, 0.10);
-}
-
-.store-eyebrow {
-  margin: 0;
-  font-size: 0.8rem;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: #64748b;
-}
-
-[data-theme='dark'] .store-eyebrow {
-  color: rgba(243, 244, 245, 0.55);
-}
-
-.store-title {
-  margin: 0.15rem 0 0.25rem;
-  font-size: 1.55rem;
-  line-height: 1.2;
-}
-
-.store-subtitle {
-  margin: 0;
-  color: #334155;
-}
-
-[data-theme='dark'] .store-subtitle {
-  color: rgba(243, 244, 245, 0.75);
-}
-
-.store-grid {
-  display: grid;
-  gap: 1rem;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-.store-card {
-  border: 1px solid #d8e2ee;
-  border-radius: 12px;
-  padding: 1.1rem;
-  background: #fbfdff;
-  display: flex;
-  flex-direction: column;
-  gap: 0.6rem;
-}
-
-[data-theme='dark'] .store-card {
-  border-color: rgba(255, 255, 255, 0.08);
-  background: #242424;
-}
-
-.store-card h3 {
-  margin-top: 0;
-  margin-bottom: 0.5rem;
-}
-
-.store-card p {
-  margin-top: 0;
-  margin-bottom: 0.2rem;
-  color: #475569;
-}
-
-[data-theme='dark'] .store-card p {
-  color: rgba(243, 244, 245, 0.65);
-}
-
-.store-card .button {
-  margin-top: auto;
-  align-self: flex-start;
-}
-
-.store-card-primary .button.button--primary {
-  display: inline-flex;
-  align-items: center;
-  white-space: nowrap;
-}
-
-.store-card-primary {
-  border-color: #74d8c4;
-  background: linear-gradient(180deg, #e8fbf7 0%, #f8fffd 100%);
-  box-shadow: inset 0 0 0 1px rgba(15, 118, 110, 0.1);
-}
-
-[data-theme='dark'] .store-card-primary {
-  border-color: rgba(45, 212, 191, 0.35);
-  background: linear-gradient(180deg, rgba(45, 212, 191, 0.08) 0%, rgba(26, 185, 163, 0.04) 100%);
-  box-shadow: inset 0 0 0 1px rgba(45, 212, 191, 0.12);
-}
-
-.store-card-primary a.button.button--primary,
-.store-card-primary a.button.button--primary:link,
-.store-card-primary a.button.button--primary:visited,
-.store-card-primary a.button.button--primary:hover,
-.store-card-primary a.button.button--primary:active,
-.store-card-primary a.button.button--primary:focus {
-  background: linear-gradient(180deg, #0f766e 0%, #0b5d57 100%) !important;
-  border-color: #0b5d57 !important;
-  color: #ffffff !important;
-  font-weight: 600;
-  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.15);
-  -webkit-text-fill-color: #ffffff;
-}
-
-[data-theme='dark'] .store-card-primary a.button.button--primary,
-[data-theme='dark'] .store-card-primary a.button.button--primary:link,
-[data-theme='dark'] .store-card-primary a.button.button--primary:visited,
-[data-theme='dark'] .store-card-primary a.button.button--primary:hover,
-[data-theme='dark'] .store-card-primary a.button.button--primary:active,
-[data-theme='dark'] .store-card-primary a.button.button--primary:focus {
-  background: linear-gradient(180deg, #2dd4bf 0%, #1ab9a3 100%) !important;
-  border-color: #1ab9a3 !important;
-  color: #0f1e1d !important;
-  -webkit-text-fill-color: #0f1e1d;
-}
-
-.store-card-primary .button.button--primary:hover {
-  background: linear-gradient(180deg, #13877b 0%, #0f6f67 100%) !important;
-  color: #ffffff !important;
-}
-
-.store-card .button.button--secondary {
-  border-color: #cbd5e1;
-  color: #334155;
-  background: #f8fafc;
-  display: inline-flex;
-  align-items: center;
-  white-space: nowrap;
-}
-
-[data-theme='dark'] .store-card .button.button--secondary {
-  border-color: rgba(255, 255, 255, 0.15);
-  color: rgba(243, 244, 245, 0.85);
-  background: #2a2a2a;
-}
-
-.store-card .button.button--secondary:hover {
-  border-color: #94a3b8;
-  background: #f1f5f9;
-}
-
-[data-theme='dark'] .store-card .button.button--secondary:hover {
-  border-color: rgba(255, 255, 255, 0.25);
-  background: #333333;
-}
-
-.store-github-icon,
-.store-chrome-icon,
-.store-edge-icon {
-  width: 24px;
-  height: 24px;
-  margin-right: 0.45rem;
-  flex: 0 0 24px;
-}
-
-.store-note {
-  margin: 1rem 0 0;
-  padding-top: 0.9rem;
-  border-top: 1px dashed #dbe4ef;
-  color: #475569;
-}
-
-[data-theme='dark'] .store-note {
-  border-top-color: rgba(255, 255, 255, 0.10);
-  color: rgba(243, 244, 245, 0.55);
-}
-
-@media (max-width: 996px) {
-  .store-grid {
-    grid-template-columns: 1fr;
-  }
+.navbar .DocSearch-Button-Key {
+  border: 1px solid var(--mc-border);
+  background: var(--mc-muted);
+  box-shadow: none;
+  color: var(--mc-muted-fg);
 }
 
 /* Remove external link icon from navbar and dropdown items */
@@ -429,13 +623,13 @@ a.navbar__link svg,
   display: none;
 }
 
-/* Navbar between the mobile breakpoint (996px) and wide screens: Docusaurus
-   shows the hamburger menu only below 997px, so in this range the items are
-   compacted instead of overlapping. Same block in Nebula.KB and MC-KB. */
 .navbar__link {
   white-space: nowrap;
 }
 
+/* Navbar between the mobile breakpoint (996px) and wide screens: Docusaurus
+   shows the hamburger menu only below 997px, so in this range the items are
+   compacted instead of overlapping. Same block in Nebula.KB and MC-KB. */
 @media (min-width: 997px) and (max-width: 1399px) {
   .navbar {
     --ifm-navbar-item-padding-horizontal: 0.5rem;
@@ -459,20 +653,177 @@ a.navbar__link svg,
   }
 }
 
+@media (max-width: 996px) {
+  .navbar {
+    --ifm-navbar-padding-horizontal: 1rem;
+  }
+}
+
+/* Small screens: the initials, as the main site's BrandInitials (below 40rem). The
+   full name stays in the page at font-size 0, so the link keeps its accessible name;
+   the "MC" is decorative (empty alt text on the generated content). */
+@media (max-width: 39.99rem) {
+  .navbar__brand .navbar__title {
+    font-size: 0;
+  }
+
+  .navbar__brand .navbar__title::before {
+    content: 'MC';
+    content: 'MC' / '';
+    font-size: 15px;
+  }
+}
+
+/* Mobile menu: the page paper and grain. */
+.navbar-sidebar {
+  background-color: var(--mc-paper);
+  background-image: var(--mc-grain);
+}
+
+.navbar-sidebar__brand {
+  box-shadow: none;
+  border-bottom: 1px solid var(--mc-border);
+}
+
+/* ─── DocSearch modal ────────────────────────────────────── */
+html[data-theme] {
+  --docsearch-primary-color: var(--mc-brand);
+  --docsearch-soft-primary-color: var(--mc-brand-soft);
+  --docsearch-text-color: var(--mc-ink);
+  --docsearch-secondary-text-color: var(--mc-muted-fg);
+  --docsearch-muted-color: var(--mc-muted-fg);
+  --docsearch-icon-color: var(--mc-muted-fg);
+  --docsearch-focus-color: var(--mc-brand);
+  --docsearch-highlight-color: var(--mc-brand);
+  --docsearch-hit-highlight-color: var(--mc-brand-soft);
+  --docsearch-container-background: color-mix(in oklab, oklch(0.18 0.006 265) 45%, transparent);
+  --docsearch-modal-background: var(--mc-paper);
+  --docsearch-modal-shadow: 0 24px 48px -24px color-mix(in oklab, oklch(0.18 0.006 265) 45%, transparent);
+  --docsearch-searchbox-background: var(--mc-card);
+  --docsearch-searchbox-focus-background: var(--mc-card);
+  --docsearch-search-button-background: var(--mc-card);
+  --docsearch-search-button-text-color: var(--mc-muted-fg);
+  --docsearch-hit-color: var(--mc-ink);
+  --docsearch-hit-background: var(--mc-card);
+  --docsearch-hit-shadow: inset 0 0 0 1px var(--mc-border);
+  --docsearch-footer-background: var(--mc-paper);
+  --docsearch-footer-shadow: inset 0 1px 0 var(--mc-border);
+  --docsearch-key-background: var(--mc-muted);
+  --docsearch-key-color: var(--mc-muted-fg);
+  --docsearch-key-pressed-shadow: none;
+  --docsearch-logo-color: var(--mc-muted-fg);
+  --docsearch-dropdown-menu-background: var(--mc-paper);
+  --docsearch-dropdown-menu-item-hover-background: var(--mc-muted);
+  --docsearch-background-color: var(--mc-paper);
+}
+
+/* ─── Layout width ───────────────────────────────────────── */
+/* Docs pages sit on the main site's 1280px container (sidebar included); the text
+   column stays at a comfortable reading length. */
+html.docs-wrapper .main-wrapper {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+}
+
+.theme-doc-markdown {
+  max-width: 80ch;
+}
+
+/* ─── Docs sidebar ───────────────────────────────────────── */
+.theme-doc-sidebar-container {
+  border-right-color: var(--mc-border) !important;
+}
+
+.theme-doc-sidebar-menu {
+  font-size: 0.9rem;
+}
+
+.menu__link {
+  border-radius: 6px;
+}
+
+.menu__link:hover {
+  color: var(--mc-ink);
+}
+
+/* Current page: ink, with the logo-red underline the site uses on links. The label
+   clips its overflow (for long titles), so it gets room below for the line. */
+.menu__link--active:not(.menu__link--sublist) {
+  font-weight: 500;
+}
+
+.menu__link--active:not(.menu__link--sublist) > span {
+  padding-bottom: 5px;
+  margin-bottom: -5px;
+  text-decoration: underline;
+  text-decoration-color: var(--mc-brand);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+}
+
+.menu__link--sublist.menu__link--active {
+  color: var(--mc-ink);
+}
+
+.menu__caret:hover,
+.menu__link--sublist-caret:hover {
+  background: var(--mc-muted);
+}
+
 /* Project name above the page tree */
 .sidebar-project {
   display: block;
-  padding: 0.75rem 1rem;
-  border-bottom: 1px solid var(--ifm-toc-border-color);
-  color: var(--ifm-font-color-base);
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid var(--mc-border);
+  color: var(--mc-ink);
   font-size: 0.95rem;
-  font-weight: 700;
+  font-weight: 600;
+  letter-spacing: -0.01em;
   line-height: 1.3;
 }
 
 .sidebar-project:hover {
-  color: var(--ifm-color-primary);
-  text-decoration: none;
+  color: var(--mc-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--mc-brand);
+  text-underline-offset: 4px;
+}
+
+/* ─── Table of contents ──────────────────────────────────── */
+.table-of-contents__link {
+  color: var(--mc-muted-fg);
+}
+
+.table-of-contents__link:hover,
+.table-of-contents__link:hover code,
+.table-of-contents__link--active,
+.table-of-contents__link--active code {
+  color: var(--mc-ink);
+}
+
+.table-of-contents__link--active {
+  font-weight: 500;
+}
+
+/* ─── Breadcrumbs and version badge ──────────────────────── */
+.breadcrumbs__link {
+  border-radius: 6px;
+  font-size: 0.8rem;
+  color: var(--mc-muted-fg);
+}
+
+.breadcrumbs__item--active .breadcrumbs__link {
+  color: var(--mc-ink);
+  font-weight: 500;
+}
+
+.badge--secondary {
+  --ifm-badge-background-color: var(--mc-muted);
+  --ifm-badge-border-color: var(--mc-border);
+  --ifm-badge-color: var(--mc-muted-fg);
+  color: var(--mc-muted-fg);
+  font-weight: 500;
 }
 
 /* Version badge on the breadcrumbs row, instead of above the page title */
@@ -502,4 +853,388 @@ article > .theme-doc-breadcrumbs + .theme-doc-version-badge {
   .theme-doc-version-badge {
     display: none;
   }
+}
+
+/* "This is unreleased documentation" banner: a calm note, not a coloured block. */
+.theme-doc-version-banner {
+  --ifm-alert-background-color: var(--mc-warning-bg);
+  --ifm-alert-border-color: var(--mc-warning);
+  --ifm-alert-foreground-color: var(--mc-ink);
+  border: 1px solid var(--mc-border);
+  border-left: 3px solid var(--mc-warning);
+  box-shadow: none;
+}
+
+/* ─── Code ───────────────────────────────────────────────── */
+:not(pre) > code {
+  border: 1px solid var(--mc-border);
+  padding: 0.1em 0.3em;
+  vertical-align: baseline;
+}
+
+.theme-code-block {
+  border: 1px solid var(--mc-border);
+  border-radius: 8px;
+  box-shadow: none;
+}
+
+[class*='codeBlockTitle'] {
+  border-bottom: 1px solid var(--mc-border) !important;
+  font-size: 0.8rem;
+  color: var(--mc-muted-fg);
+}
+
+/* ─── Tables ─────────────────────────────────────────────── */
+.markdown table {
+  border-collapse: collapse;
+  font-size: 0.925rem;
+}
+
+.markdown table thead tr {
+  border-bottom: 1px solid var(--mc-border);
+}
+
+.markdown table th {
+  font-weight: 600;
+  text-align: left;
+}
+
+/* ─── Admonitions ────────────────────────────────────────── */
+/* Hairline sheet with a coloured left edge; text stays ink, the hue is in the edge
+   and the icon. Headings in sentence case, not uppercase. */
+.theme-admonition.alert {
+  --mc-adm: var(--mc-note);
+  --mc-adm-bg: var(--mc-note-bg);
+  --mc-adm-edge: var(--mc-adm);
+  --ifm-alert-background-color: var(--mc-adm-bg);
+  --ifm-alert-background-color-highlight: color-mix(in oklab, var(--mc-adm) 12%, transparent);
+  --ifm-alert-foreground-color: var(--mc-ink);
+  --ifm-alert-border-color: var(--mc-adm-edge);
+  --ifm-alert-border-left-width: 3px;
+  --ifm-alert-border-radius: 8px;
+  border: 1px solid var(--mc-border);
+  border-left: 3px solid var(--mc-adm-edge);
+  box-shadow: none;
+  color: var(--mc-ink);
+}
+
+.theme-admonition.alert--info {
+  --mc-adm: var(--mc-info);
+  --mc-adm-bg: var(--mc-info-bg);
+}
+
+.theme-admonition.alert--success {
+  --mc-adm: var(--mc-tip);
+  --mc-adm-bg: var(--mc-tip-bg);
+  --mc-adm-edge: var(--mc-tip-edge);
+}
+
+.theme-admonition.alert--warning {
+  --mc-adm: var(--mc-warning);
+  --mc-adm-bg: var(--mc-warning-bg);
+}
+
+.theme-admonition.alert--danger {
+  --mc-adm: var(--mc-danger);
+  --mc-adm-bg: var(--mc-danger-bg);
+}
+
+.theme-admonition [class*='admonitionHeading'] {
+  text-transform: none;
+  font-size: 0.95rem;
+  letter-spacing: -0.01em;
+}
+
+.theme-admonition [class*='admonitionIcon'] svg {
+  fill: var(--mc-adm);
+}
+
+.theme-admonition a {
+  color: var(--mc-brand);
+}
+
+/* Collapsible <details>: same sheet as a note. */
+.markdown details.alert {
+  --ifm-alert-background-color: var(--mc-note-bg);
+  --ifm-alert-background-color-highlight: var(--mc-muted);
+  --ifm-alert-foreground-color: var(--mc-ink);
+  --ifm-alert-border-color: var(--mc-border);
+  border: 1px solid var(--mc-border);
+  box-shadow: none;
+}
+
+/* ─── Pagination and tags ────────────────────────────────── */
+.pagination-nav__link {
+  border: 1px solid var(--mc-border);
+  border-radius: 10px;
+  background: transparent;
+  transition: border-color var(--ifm-transition-fast);
+}
+
+.pagination-nav__link:hover {
+  border-color: var(--mc-pencil);
+}
+
+.pagination-nav__sublabel {
+  color: var(--mc-muted-fg);
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.pagination-nav__label {
+  color: var(--mc-ink);
+  font-weight: 600;
+}
+
+.pagination__link {
+  border-radius: 6px;
+}
+
+a[class*='tag_'] {
+  border-color: var(--mc-border);
+  border-radius: 6px;
+  color: var(--mc-muted-fg);
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+a[class*='tag_']:hover {
+  border-color: var(--mc-pencil);
+  color: var(--mc-ink);
+  text-decoration: none;
+}
+
+/* ─── Footer ─────────────────────────────────────────────── */
+/* As the main site's SiteFooter: card surface, brand and tagline on the left, link
+   columns on the right, copyright under a rule. Layout in src/theme/Footer/Layout. */
+.footer {
+  border-top: 1px solid var(--mc-border);
+  padding: 5rem 0;
+}
+
+.footer > .container {
+  max-width: 1280px;
+  padding-inline: 1.5rem;
+}
+
+.footer__top {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+.footer__brand {
+  flex: 0 0 auto;
+  max-width: 20rem;
+}
+
+.footer__brand-name {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--mc-ink);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.footer__brand-name img {
+  width: 1rem;
+  height: 1rem;
+}
+
+.footer__tagline {
+  margin: 1.5rem 0 0;
+  color: var(--mc-muted-fg);
+  font-size: 0.875rem;
+  line-height: 1.625;
+}
+
+.footer__links.row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.5rem 2rem;
+  margin: 0;
+  flex: 1 1 auto;
+}
+
+.footer__links .footer__col {
+  padding: 0;
+  max-width: none;
+  margin: 0;
+}
+
+.footer__title {
+  margin-bottom: 1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.4;
+}
+
+.footer__item {
+  margin: 0;
+  padding: 0;
+  line-height: 1.5;
+}
+
+.footer__item + .footer__item {
+  margin-top: 0.5rem;
+}
+
+.footer__link-item {
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.footer__link-item:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--mc-brand);
+  text-underline-offset: 4px;
+}
+
+/* Hide external-link icons in footer links only. */
+.footer .footer__link-item svg[class*='iconExternalLink'] {
+  display: none;
+}
+
+.footer__bottom {
+  margin-top: 4rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--mc-border);
+  text-align: left;
+}
+
+.footer__copyright {
+  max-width: 56rem;
+  color: var(--mc-muted-fg);
+  font-size: 0.75rem;
+  line-height: 1.625;
+}
+
+.footer__copyright p {
+  margin: 0 0 0.5rem;
+}
+
+.footer__copyright p:first-child {
+  margin-bottom: 1rem;
+}
+
+.footer__copyright a {
+  color: inherit;
+}
+
+.footer__copyright a:hover {
+  color: var(--mc-ink);
+}
+
+@media (min-width: 640px) {
+  .footer__links.row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1100px) {
+  .footer__top {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+
+  .footer__brand {
+    flex-basis: 16rem;
+  }
+
+  .footer__links.row {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    max-width: 58rem;
+  }
+}
+
+/* ─── Blog ───────────────────────────────────────────────── */
+.full-bleed {
+  width: 100%;
+  margin: 1.25rem 0;
+}
+
+.full-bleed img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.full-bleed figcaption {
+  margin-top: 0.6rem;
+  color: var(--mc-muted-fg);
+  font-size: 0.9rem;
+}
+
+/* Title sizing (the theme default is too large next to the body text). */
+.blog-post-title {
+  margin-bottom: calc(var(--ifm-h1-vertical-rhythm-bottom) * var(--ifm-leading));
+  font-size: 1.75rem;
+  line-height: 1.3;
+}
+
+.blog-post-title a {
+  color: var(--mc-ink);
+}
+
+.blog-post-title a:hover {
+  color: var(--mc-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--mc-brand);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 5px;
+}
+
+@media (min-width: 997px) {
+  .blog-post-title {
+    font-size: 1.9rem;
+  }
+}
+
+.blog-list-page article + article,
+.blog-tags-post-list-page article + article,
+.blog-authors-posts-page article + article {
+  padding-top: 2.5rem;
+  border-top: 1px solid var(--mc-border);
+}
+
+/* Authors list, slightly smaller than the theme default */
+.blog-authors-list-page main h1 {
+  font-size: 2.25rem;
+}
+
+.blog-authors-list-page .avatar .avatar__photo {
+  --ifm-avatar-photo-size: 4rem;
+}
+
+.blog-authors-list-page .avatar__name h2 {
+  font-size: 1.2rem;
+}
+
+.blog-authors-list-page .avatar__intro small {
+  font-size: 0.9rem;
+}
+
+/* Comments (Waline): ink buttons and hairlines, like the rest of the page. */
+[data-waline] {
+  --waline-font-size: 0.95rem;
+  --waline-theme-color: var(--mc-ink);
+  --waline-active-color: color-mix(in oklab, var(--mc-ink) 80%, var(--mc-paper));
+  --waline-color: var(--mc-ink);
+  --waline-bg-color: transparent;
+  --waline-bg-color-light: var(--mc-muted);
+  --waline-bg-color-hover: var(--mc-muted);
+  --waline-border-color: var(--mc-border);
+  --waline-disable-bg-color: var(--mc-muted);
+  --waline-disable-color: var(--mc-muted-fg);
+  --waline-light-grey: var(--mc-muted-fg);
+  --waline-dark-grey: var(--mc-muted-fg);
+  --waline-white: var(--mc-paper);
+  --waline-info-bg-color: var(--mc-muted);
+  --waline-info-color: var(--mc-muted-fg);
+  --waline-border-radius: 8px;
+  --waline-box-shadow: none;
+  margin-top: 3rem;
 }

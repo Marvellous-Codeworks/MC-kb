@@ -4,7 +4,7 @@
 // There are various equivalent ways to declare your Docusaurus config.
 // See: https://docusaurus.io/docs/api/docusaurus-config
 
-import {themes as prismThemes} from 'prism-react-renderer';
+import {lightCodeTheme, darkCodeTheme} from './src/data/prismThemes.js';
 import path from 'node:path';
 // `name` is the folder under projects/ and the route segment under /docs; the plugin id is
 // its lowercase form. `label` is the name shown to readers.
@@ -35,6 +35,31 @@ const config = {
   // projectName: 'MarvellousSuspender',
 
   onBrokenLinks: 'throw',
+
+  // Same fonts as the main site (marvellouscode.works): Geist for text, Geist Mono for
+  // code. Like the site's boot script, the inline script marks <html> before the first
+  // paint (an attribute: React owns the class list), which turns on the one-off sketch
+  // animations in custom.css; without JavaScript, or with reduced motion, the sketches
+  // simply show in their final state.
+  headTags: [
+    {tagName: 'link', attributes: {rel: 'preconnect', href: 'https://fonts.googleapis.com'}},
+    {
+      tagName: 'link',
+      attributes: {rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: 'anonymous'},
+    },
+    {
+      tagName: 'link',
+      attributes: {
+        rel: 'stylesheet',
+        href: 'https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap',
+      },
+    },
+    {
+      tagName: 'script',
+      attributes: {},
+      innerHTML: "document.documentElement.setAttribute('data-sketch-js', '');",
+    },
+  ],
 
   // Even if you don't use internationalization, you can use this field to set
   // useful metadata like html lang. For example, if your site is Chinese, you
@@ -335,15 +360,13 @@ const config = {
           },
         ],
         // copyright: `Copyright © ${new Date().getFullYear()} The Marvellous Suspender.`,
-        copyright: `<div style="padding-top: 8px; text-align: right; font-size: 0.7rem;">
-        <p>© ${new Date().getFullYear()} Marvellous Codeworks</p>
+        copyright: `<p class="footer__copyright-year">© ${new Date().getFullYear()} Marvellous Codeworks</p>
         <p>Documentation licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>, site code under the <a href="https://github.com/Marvellous-Codeworks/MC-kb/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT license</a>. The projects keep their own licenses. Names and logos are not covered by either license.</p>
-        <p>All trademarks mentioned are the property of their respective owners. Third-party trademarks, product names, trade names, corporate names and companies mentioned may be trademarks of their respective owners or registered trademarks of other companies and have been used for explanatory purposes only and for the benefit of the owner, without any intent to infringe existing copyright.</p>
-        </div>`
+        <p>All trademarks mentioned are the property of their respective owners. Third-party trademarks, product names, trade names, corporate names and companies mentioned may be trademarks of their respective owners or registered trademarks of other companies and have been used for explanatory purposes only and for the benefit of the owner, without any intent to infringe existing copyright.</p>`
       },
       prism: {
-        theme: prismThemes.github,
-        darkTheme: prismThemes.dracula,
+        theme: lightCodeTheme,
+        darkTheme: darkCodeTheme,
       },
     }),
 };
