@@ -12,6 +12,9 @@ import projects from './src/data/projects.json';
 
 // This runs in Node.js - Don't use client-side code here (browser APIs, JSX...)
 
+const SOCIAL_CARD_ALT =
+  'Marvellous Codeworks knowledge base: documentation, FAQs, and changelogs for Marvellous Codeworks projects.';
+
 /** @type {import('@docusaurus/types').Config} */
 const config = {
   title: 'Marvellous Codeworks',
@@ -53,6 +56,16 @@ const config = {
       },
     },
     {tagName: 'link', attributes: {rel: 'stylesheet', href: '/fonts/fonts.css'}},
+    // Describe the social card (themeConfig.image): Docusaurus writes og:image and
+    // twitter:image, but not their size or alt text. No page sets its own `image`
+    // front matter; one that does should not reuse these sizes.
+    ...[
+      ['og:image:type', 'image/png'],
+      ['og:image:width', '1200'],
+      ['og:image:height', '630'],
+      ['og:image:alt', SOCIAL_CARD_ALT],
+    ].map(([property, content]) => ({tagName: 'meta', attributes: {property, content}})),
+    {tagName: 'meta', attributes: {name: 'twitter:image:alt', content: SOCIAL_CARD_ALT}},
     {
       tagName: 'script',
       attributes: {},
@@ -118,8 +131,8 @@ const config = {
   themeConfig:
     /** @type {import('@docusaurus/preset-classic').ThemeConfig} */
     ({
-      // Replace with your project's social card
-      image: 'img/MarvellousCodeworks_Logo.png',
+      // Social card (1200x630), built by scripts/og/render.mjs in the MC-home repository
+      image: 'img/og-kb.png',
       algolia: {
         appId: '4NJGWH6IH2',
         apiKey: '276dccca1ca9a4cdab5fe8e4785f4612',
