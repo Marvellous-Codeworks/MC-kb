@@ -145,13 +145,14 @@
 }
 
 /* ─── Paper, type, selection, focus ──────────────────────── */
+/* The grain goes on html, not body: Docusaurus gives body the height of the window,
+   so there it would stop after the first screen. */
 html {
   background-color: var(--mc-paper);
+  background-image: var(--mc-grain);
 }
 
 body {
-  background-color: var(--mc-paper);
-  background-image: var(--mc-grain);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
