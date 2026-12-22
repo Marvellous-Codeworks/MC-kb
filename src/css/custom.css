@@ -145,13 +145,14 @@
 }
 
 /* ─── Paper, type, selection, focus ──────────────────────── */
+/* The grain goes on html, not body: Docusaurus gives body the height of the window,
+   so there it would stop after the first screen. */
 html {
   background-color: var(--mc-paper);
+  background-image: var(--mc-grain);
 }
 
 body {
-  background-color: var(--mc-paper);
-  background-image: var(--mc-grain);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -408,9 +409,14 @@ hr {
   letter-spacing: -0.01em;
 }
 
+/* On the item, not only on the link: a dropdown wraps its link, and a larger font on
+   the wrapper makes its line taller and its text lower than the plain links. */
+.navbar__item {
+  font-size: 0.875rem;
+}
+
 .navbar__item.navbar__link,
 .navbar__item > .navbar__link {
-  font-size: 0.875rem;
   font-weight: 500;
 }
 
