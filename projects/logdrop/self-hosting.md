@@ -14,7 +14,7 @@ logdrop is designed to be deployed by anyone who wants the same *"reporters uplo
 
 ## What you need
 
-- A [Vercel](https://vercel.com) account (the Hobby plan is enough to start).
+- A [Vercel](https://vercel.com) account (the Hobby plan is enough to start). The project must run on Node.js 22 or later.
 - A [Resend](https://resend.com) account, to send magic-link emails, with a verified sender domain.
 - A [Cloudflare](https://dash.cloudflare.com) account, for the Turnstile widget.
 - A (sub)domain you control, e.g. `logdrop.your-domain.example`.
@@ -138,4 +138,4 @@ Add `localhost` to the Turnstile widget's domains to test uploads locally.
 
 ## Updating
 
-Pull the latest changes from [upstream](https://github.com/Marvellous-Codeworks/logdrop) into your fork and let Vercel redeploy. Stored uploads don't need migrations: metadata fields added by newer versions are filled with defaults when older uploads are read. Check the [release notes](https://github.com/Marvellous-Codeworks/logdrop/releases) for new optional variables. Upgrading to 1.4.0 signs every admin out once, because older sessions are no longer accepted.
+Pull the latest changes from [upstream](https://github.com/Marvellous-Codeworks/logdrop) into your fork and let Vercel redeploy. If your Vercel project is set to a Node.js version older than 22, change it in the project settings first. Stored uploads don't need migrations: metadata fields added by newer versions are filled with defaults when older uploads are read. Check the [release notes](https://github.com/Marvellous-Codeworks/logdrop/releases) for new optional variables. Upgrading to 1.4.0 signs every admin out once, because older sessions are no longer accepted.
