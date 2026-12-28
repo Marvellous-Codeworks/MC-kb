@@ -53,7 +53,7 @@ Removing an extension makes its suspended tabs disappear. Before you go back to 
 
 The plan is the first half of January. It's a plan and not a promise: a serious problem in the pre-release would come first, and Google reviews every version before it goes live. I'll post here when it's out.
 
-Thanks to **[@amargiovanni](https://github.com/amargiovanni)**, who prepared this pre-release and wrote a large part of what's in it, and to everyone who will give it a try.
+Thanks to everyone who will give it a try.
 
 I wish you all the best on your journey.
 
