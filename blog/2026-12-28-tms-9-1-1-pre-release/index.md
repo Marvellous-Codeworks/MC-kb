@@ -2,10 +2,9 @@
 slug: tms-9-1-1-pre-release
 title: "The Marvellous Suspender 9.1.1: a pre-release for the adventurous"
 description: "TMS 9.1.1 is ready to try as a pre-release on GitHub, ahead of the Chrome Web Store release planned for the first half of January. What's in it, who should install it, and how to go back."
-date: 2026-12-28T18:00:00+01:00
+date: 2026-12-28T17:43:00+01:00
 authors: [gioxx]
 tags: [release, tms]
-draft: true
 ---
 
 The Marvellous Suspender 9.1.1 is ready to be tried. Before it goes to the Chrome Web Store, we've published it as a [pre-release on GitHub](https://github.com/gioxx/MarvellousSuspender/releases/tag/v9.1.1-pre.1), for anyone who wants it early and doesn't mind installing it by hand.
