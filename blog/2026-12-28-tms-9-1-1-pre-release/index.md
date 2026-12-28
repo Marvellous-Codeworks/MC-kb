@@ -3,7 +3,7 @@ slug: tms-9-1-1-pre-release
 title: "The Marvellous Suspender 9.1.1: a pre-release for the adventurous"
 description: "TMS 9.1.1 is ready to try as a pre-release on GitHub, ahead of the Chrome Web Store release planned for the first half of January. What's in it, who should install it, and how to go back."
 date: 2026-12-28T17:43:00+01:00
-authors: [gioxx]
+authors: [gioxx, amargiovanni]
 tags: [release, tms]
 ---
 
@@ -53,7 +53,7 @@ Removing an extension makes its suspended tabs disappear. Before you go back to 
 
 The plan is the first half of January. It's a plan and not a promise: a serious problem in the pre-release would come first, and Google reviews every version before it goes live. I'll post here when it's out.
 
-Thanks to **[@amargiovanni](https://github.com/amargiovanni)**, who prepared this pre-release and wrote a large part of what's in it, and to everyone who will give it a try.
+Thanks to everyone who will give it a try.
 
 I wish you all the best on your journey.
 
